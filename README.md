@@ -16,3 +16,12 @@ Available for Windows (.bat) and Linux / macOS (.sh).
 | **Windows**       | [simple-usb-backup.bat](simple-usb-backup.bat) |
 | **Linux / macOS** | [simple-usb-backup.sh](simple-usb-backup.sh)  |
 ## Configuration & Usage
+
+1. Copy the script to the root of your USB drive.
+2. Open the script with a text editor and change these two lines at the top. It should look something like this:
+``` 
+set "SOURCE=E:\"
+
+set "BACKUP_ROOT=C:\Users\JohnUSB\Documents\Backup Folder"
+```
+3. Double click the script to start a backup process.
