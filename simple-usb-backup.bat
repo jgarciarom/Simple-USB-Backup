@@ -29,3 +29,9 @@ echo Destination: %DEST%
 echo Copying...
 
 robocopy "%SOURCE%." "%DEST%" /E /R:1 /W:1 /XD "System Volume Information" "$RECYCLE.BIN"
+
+if %ERRORLEVEL% LSS 8 (
+    powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Backup completed in: %DEST%','Backup',0,64)"
+) else (
+    powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Backup finished with errors.','Backup',0,16)"
+)
